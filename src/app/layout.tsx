@@ -10,6 +10,16 @@ const hanken = Hanken_Grotesk({
 export const metadata: Metadata = {
   title: "Arena — Overview",
   description: "Retailer Dashboard",
+  robots: {
+    index: false,
+    follow: false,
+    nocache: true,
+    googleBot: {
+      index: false,
+      follow: false,
+      noimageindex: true,
+    },
+  },
 };
 
 export default function RootLayout({
