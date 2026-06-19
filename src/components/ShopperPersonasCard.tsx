@@ -8,13 +8,14 @@ import {
   ResponsiveContainer,
   ReferenceLine,
 } from "recharts";
+import ModelsDropdown from "./ModelsDropdown";
 
 const personas = [
-  { label: "Athlete", score: "89.2%", change: "+5%", color: "#4ade80" },
-  { label: "Outdoorsy", score: "75.6%", change: "+2%", color: "#60a5fa" },
-  { label: "Beginner", score: "65.7%", change: "+3%", color: "#a3e635" },
-  { label: "Loyalist", score: "57.2%", change: "-6%", color: "#facc15" },
-  { label: "Explorer", score: "52.5%", change: "+7%", color: "#f97316" },
+  { label: "Athlete", score: "89.2%", change: "+5%", color: "#07D5A5" },
+  { label: "Outdoorsy", score: "75.6%", change: "+2%", color: "#4856E5" },
+  { label: "Beginner", score: "65.7%", change: "+3%", color: "#DAFD85" },
+  { label: "Loyalist", score: "57.2%", change: "-6%", color: "#BFBDA9" },
+  { label: "Explorer", score: "52.5%", change: "+7%", color: "#4E986C" },
 ];
 
 const data = [
@@ -34,15 +35,13 @@ const data = [
 
 export default function ShopperPersonasCard() {
   return (
-    <div className="bg-[#1a1a1a] border border-white/10 rounded-lg p-5 flex flex-col gap-4">
+    <div className="bg-[#1a1a1a] rounded-lg pt-5 px-5 pb-0 flex flex-col gap-4">
       <div className="flex items-start justify-between">
         <div>
-          <p className="text-white text-sm font-semibold">Shopper Personas</p>
-          <p className="text-white/40 text-xs mt-0.5">Who is searching</p>
+          <p className="text-white text-[18px] font-semibold">Shopper Personas</p>
+          <p className="text-white/40 text-base">Who is searching</p>
         </div>
-        <button className="flex items-center gap-1 text-xs text-white/50 border border-white/10 rounded px-2 py-1 hover:border-white/30 transition-colors">
-          Models <span className="text-[10px]">▾</span>
-        </button>
+        <ModelsDropdown />
       </div>
 
       <div>
@@ -55,7 +54,7 @@ export default function ShopperPersonasCard() {
               <span className="text-white text-xs font-semibold">{p.score}</span>
               <span
                 className="text-xs font-medium"
-                style={{ color: p.change.startsWith("+") ? "#4ade80" : "#f87171" }}
+                style={{ color: p.change.startsWith("+") ? "#07D5A5" : "#E93323" }}
               >
                 {p.change}
               </span>
@@ -77,17 +76,19 @@ export default function ShopperPersonasCard() {
               tickFormatter={(v) => `${v}%`}
             />
             <Tooltip
-              contentStyle={{ background: "#222", border: "1px solid rgba(255,255,255,0.1)", borderRadius: 6, fontSize: 11 }}
-              labelStyle={{ color: "rgba(255,255,255,0.5)" }}
+              contentStyle={{ background: "#222", border: "none", borderRadius: 6 }}
+              labelStyle={{ color: "rgba(255,255,255,0.4)", fontSize: 9 }}
+              itemStyle={{ fontSize: 18 }}
+              formatter={(value: number) => [`${value}%`]}
             />
             {[20, 40, 60, 80].map((v) => (
               <ReferenceLine key={v} y={v} stroke="rgba(255,255,255,0.06)" strokeDasharray="4 4" />
             ))}
-            <Line type="monotone" dataKey="a" stroke="#4ade80" strokeWidth={1.5} dot={false} />
-            <Line type="monotone" dataKey="o" stroke="#60a5fa" strokeWidth={1.5} dot={false} />
-            <Line type="monotone" dataKey="b" stroke="#a3e635" strokeWidth={1.5} dot={false} />
-            <Line type="monotone" dataKey="l" stroke="#facc15" strokeWidth={1.5} dot={false} />
-            <Line type="monotone" dataKey="e" stroke="#f97316" strokeWidth={1.5} dot={false} />
+            <Line type="monotone" dataKey="a" stroke="#07D5A5" strokeWidth={1.5} dot={false} />
+            <Line type="monotone" dataKey="o" stroke="#4856E5" strokeWidth={1.5} dot={false} />
+            <Line type="monotone" dataKey="b" stroke="#DAFD85" strokeWidth={1.5} dot={false} />
+            <Line type="monotone" dataKey="l" stroke="#BFBDA9" strokeWidth={1.5} dot={false} />
+            <Line type="monotone" dataKey="e" stroke="#4E986C" strokeWidth={1.5} dot={false} />
           </LineChart>
         </ResponsiveContainer>
       </div>
