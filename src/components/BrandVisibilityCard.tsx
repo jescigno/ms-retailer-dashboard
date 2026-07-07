@@ -63,7 +63,7 @@ export default function BrandVisibilityCard() {
         </div>
       </div>
 
-      <div className="relative flex-1 min-h-0">
+      <div className="h-52">
         <ResponsiveContainer width="100%" height="100%">
           <AreaChart data={data} margin={{ top: 4, right: 4, left: -20, bottom: 0 }}>
             <defs>

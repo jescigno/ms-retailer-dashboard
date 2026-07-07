@@ -21,7 +21,7 @@ export default function Sidebar() {
     <aside className="fixed inset-y-0 left-0 w-52 bg-[#111111] border-r border-white/10 flex flex-col z-20">
       {/* Logo */}
       <div className="px-4 py-4 flex items-center">
-        <Image src="/Icons/MS-Logo.svg" alt="Main Street logo" width={120} height={32} priority />
+        <Image src="/Icons/MS-Logo.svg" alt="Main Street logo" width={120} height={32} priority style={{ height: "auto" }} />
       </div>
 
       <nav className="flex-1 py-2 overflow-y-auto">
@@ -52,7 +52,7 @@ export default function Sidebar() {
 
       {/* Arena branding */}
       <div className="px-4 py-5 border-t border-white/10">
-        <Image src="/Icons/Arena-Logo.svg" alt="Arena logo" width={80} height={24} />
+        <Image src="/Icons/Arena-Logo.svg" alt="Arena logo" width={80} height={24} style={{ height: "auto" }} />
       </div>
     </aside>
   );
