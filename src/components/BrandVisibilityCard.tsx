@@ -85,7 +85,7 @@ export default function BrandVisibilityCard() {
               contentStyle={{ background: "#222", border: "none", borderRadius: 6 }}
               labelStyle={{ color: "rgba(255,255,255,0.4)", fontSize: 9 }}
               itemStyle={{ color: "#07D5A5", fontSize: 18 }}
-              formatter={(value: number) => [`${value}%`]}
+              formatter={(value) => [`${value}%`]}
             />
             <ReferenceLine y={25} stroke="rgba(255,255,255,0.08)" strokeDasharray="4 4" />
             <ReferenceLine y={50} stroke="rgba(255,255,255,0.08)" strokeDasharray="4 4" />
@@ -96,14 +96,14 @@ export default function BrandVisibilityCard() {
               stroke="#ffffff"
               strokeWidth={1}
               fill="url(#greenGradient)"
-              dot={(props: { cx: number; cy: number; payload: { date: string } }) => {
-                const { cx, cy, payload } = props;
-                if (!monthlyDates.has(payload.date)) return <g key={`${cx}-${cy}`} />;
+              dot={(props: { cx?: number; cy?: number; payload?: { date: string } }) => {
+                const { cx = 0, cy = 0, payload } = props;
+                if (!payload || !monthlyDates.has(payload.date)) return <g key={`${cx}-${cy}`} />;
                 return <rect key={`${cx}-${cy}`} x={cx - 5} y={cy - 5} width={10} height={10} fill="#07D5A5" />;
               }}
-              activeDot={(props: { cx: number; cy: number; payload: { date: string } }) => {
-                const { cx, cy, payload } = props;
-                if (!monthlyDates.has(payload.date)) return <g key={`active-${cx}-${cy}`} />;
+              activeDot={(props: { cx?: number; cy?: number; payload?: { date: string } }) => {
+                const { cx = 0, cy = 0, payload } = props;
+                if (!payload || !monthlyDates.has(payload.date)) return <g key={`active-${cx}-${cy}`} />;
                 return <rect key={`active-${cx}-${cy}`} x={cx - 5.5} y={cy - 5.5} width={11} height={11} fill="#07D5A5" />;
               }}
             />

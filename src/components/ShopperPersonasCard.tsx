@@ -79,7 +79,7 @@ export default function ShopperPersonasCard() {
               contentStyle={{ background: "#222", border: "none", borderRadius: 6 }}
               labelStyle={{ color: "rgba(255,255,255,0.4)", fontSize: 9 }}
               itemStyle={{ fontSize: 18 }}
-              formatter={(value: number) => [`${value}%`]}
+              formatter={(value) => [`${value}%`]}
             />
             {[20, 40, 60, 80].map((v) => (
               <ReferenceLine key={v} y={v} stroke="rgba(255,255,255,0.06)" strokeDasharray="4 4" />
